@@ -14,17 +14,17 @@ Este backlog recoge tareas que cruzan varias fases o que no deben bloquear el av
 ## Calidad y pruebas
 
 - [ ] Crear dataset minimo de prueba con medios pequenos.
-- [ ] Crear proveedores falsos para tests.
-- [ ] Crear tests de contratos.
-- [ ] Crear tests de planner.
-- [ ] Crear tests de exportadores.
+- [x] Crear proveedores falsos o fallback para tests.
+- [x] Crear tests de contratos.
+- [x] Crear tests de planner.
+- [x] Crear tests de exportadores.
 - [ ] Crear pruebas de UI para flujo basico.
 - [ ] Definir benchmarks de rendimiento.
 
 ## Seguridad y privacidad
 
 - [ ] Definir almacenamiento seguro de claves API.
-- [ ] Definir politica local-only.
+- [x] Definir politica local-only.
 - [ ] Registrar datos enviados a cloud.
 - [ ] Permitir borrar cache sensible.
 - [ ] Documentar riesgos de privacidad por proveedor.
@@ -32,6 +32,8 @@ Este backlog recoge tareas que cruzan varias fases o que no deben bloquear el av
 ## Distribucion
 
 - [ ] Definir instalador Windows.
+- [ ] Integrar build React + TypeScript en el empaquetado de escritorio.
+- [ ] Validar arranque empaquetado sin terminal en Windows.
 - [ ] Definir estrategia para modelos locales.
 - [ ] Definir deteccion de GPU.
 - [ ] Definir requisitos minimos de hardware.
@@ -39,12 +41,16 @@ Este backlog recoge tareas que cruzan varias fases o que no deben bloquear el av
 
 ## UX
 
-- [ ] Definir flujo simple completo.
+- [x] Definir flujo simple completo.
 - [ ] Definir modo avanzado.
 - [ ] Definir nomenclatura de perfiles.
-- [ ] Definir estados visuales de jobs.
-- [ ] Definir mensajes de error accionables.
-- [ ] Definir preview de timeline.
+- [x] Definir estados visuales de jobs.
+- [x] Definir mensajes de error accionables.
+- [ ] Mostrar errores de arranque antes de que el backend local este disponible.
+- [x] Definir preview de timeline.
+- [ ] Mostrar inventario completo de medios antes del analisis.
+- [ ] Mostrar transcripcion y explorador de escenas en UI.
+- [ ] Permitir bloquear decisiones manuales antes de regenerar.
 
 ## Modelos
 
@@ -58,7 +64,8 @@ Este backlog recoge tareas que cruzan varias fases o que no deben bloquear el av
 
 - [ ] Validar versiones de Resolve soportadas.
 - [ ] Validar rutas SDK en Windows.
-- [ ] Evaluar FCPXML frente a OTIO para MVP.
+- [ ] Implementar escritura directa no destructiva con Resolve API en entorno con SDK.
+- [x] Evaluar FCPXML frente a OTIO para MVP.
 - [ ] Definir estrategia de bins.
 - [ ] Definir estrategia de pistas.
 - [ ] Definir exportacion no destructiva.

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autoreelgen"
+version = "0.1.0"
+description = "Local-first automatic reel planning assistant"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "pydantic>=2.9",
+  "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "httpx>=0.27"]
+media = ["scenedetect[opencv]>=0.6.4", "faster-whisper>=1.1"]
+
+[project.scripts]
+autoreelgen = "autoreelgen.main:run"
+
+[tool.setuptools]
+package-dir = {"" = "app/backend"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["app/backend"]
+
+[tool.setuptools.package-data]
+autoreelgen = ["static/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["app/backend"]
+testpaths = ["tests"]

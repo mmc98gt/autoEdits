@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoReelGen</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">MVP local-first</p>
+          <h1>AutoReelGen</h1>
+          <p>Analiza medios, revisa decisiones y exporta una timeline editable.</p>
+        </div>
+        <span id="health" class="pill">Comprobando backend...</span>
+      </header>
+
+      <section class="card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">1. Proyecto</p>
+            <h2>Configuracion base</h2>
+          </div>
+          <select id="projects"><option value="">Nuevo proyecto</option></select>
+        </div>
+        <div class="grid">
+          <label>Nombre<input id="name" value="Mi reel" /></label>
+          <label>Carpeta del proyecto<span class="path-field"><input id="rootPath" placeholder="C:\proyectos\mi-reel" /><button data-dialog="directory" data-target="rootPath">...</button></span></label>
+          <label>Carpeta de brutos<span class="path-field"><input id="videoFolder" placeholder="C:\proyectos\mi-reel\brutos" /><button data-dialog="directory" data-target="videoFolder">...</button></span></label>
+          <label>Audio principal<span class="path-field"><input id="audioFile" placeholder="C:\proyectos\mi-reel\audio\voz.wav" /><button data-dialog="audio" data-target="audioFile">...</button></span></label>
+          <label>Formato
+            <select id="resolution"><option>1080x1920</option><option>1920x1080</option><option>1080x1080</option></select>
+          </label>
+          <label>FPS<input id="fps" type="number" min="1" max="240" value="30" /></label>
+          <label>Ritmo
+            <select id="pacing"><option>balanced</option><option>fast</option><option>slow</option></select>
+          </label>
+          <label>Politica de proveedores
+            <select id="providerPolicy"><option>local_only</option><option>hybrid</option></select>
+          </label>
+        </div>
+        <div class="actions">
+          <button id="save">Guardar proyecto</button>
+          <button id="analyze" class="primary">Analizar y generar propuesta</button>
+        </div>
+        <p id="projectMessage" class="message"></p>
+      </section>
+
+      <section class="card">
+        <p class="eyebrow">2. Trabajo local</p>
+        <h2>Estado del analisis</h2>
+        <div class="progress"><div id="progressBar"></div></div>
+        <p id="jobMessage" class="message">Todavia no se ha iniciado ningun analisis.</p>
+      </section>
+
+      <section class="card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">3. Preview auditable</p>
+            <h2>Decisiones de montaje</h2>
+          </div>
+          <div class="actions">
+            <button data-export="json">Exportar JSON</button>
+            <button data-export="fcpxml">Exportar FCPXML</button>
+            <button data-export="resolve">Enviar a Resolve</button>
+          </div>
+        </div>
+        <div id="planEmpty" class="empty">Genera una propuesta para revisar las decisiones antes de exportar.</div>
+        <div id="plan"></div>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
